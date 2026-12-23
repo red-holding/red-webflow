@@ -1963,21 +1963,34 @@ input[type="tel"] {
 }
 
 /* ==========================================================================
-   Blog table (Figma: Blog Post / Content Section table)
-   Markup: <div class="red-table-wrap"><table class="red-table">…</table></div>
+   Blog table (Figma: Blog Post 1440 / 768 / 390)
+   Markup:
+   <div class="red-table-wrap">
+     <div class="red-table-scroll"><table class="red-table">…</table></div>
+     <div class="red-table-bar"></div>
+   </div>
    Use <b> inside a cell for an emphasized total row.
+   On phones the table scrolls sideways, the bar shows the scroll position.
    ========================================================================== */
 .w-richtext .red-table-wrap {
-  width: 100%;
-  border: 1px solid #e6e6e8;
-  border-radius: 0.8rem;
+  /* keeps a wide table from stretching the article column */
+  width: 0;
+  min-width: 100%;
+  timeline-scope: --red-table;
+}
+
+.w-richtext .red-table-scroll {
   overflow-x: auto;
+  scroll-timeline: --red-table inline;
 }
 
 .w-richtext .red-table {
   width: 100%;
   margin: 0;
-  border-collapse: collapse;
+  border: 1px solid #e6e6e8;
+  border-radius: 0.8rem;
+  border-collapse: separate;
+  border-spacing: 0;
   color: #434348;
   font-size: 1.1333rem;
   letter-spacing: -0.0226rem;
@@ -1999,7 +2012,13 @@ input[type="tel"] {
   box-shadow: 1px 0 0 #e6e6e8;
 }
 
+.w-richtext .red-table th:first-child {
+  width: 45%;
+  border-top-left-radius: 0.7333rem;
+}
+
 .w-richtext .red-table th:last-child {
+  border-top-right-radius: 0.7333rem;
   box-shadow: none;
 }
 
@@ -2022,12 +2041,13 @@ input[type="tel"] {
   border-bottom: 0;
 }
 
-@media screen and (max-width: 992px) and (min-width: 768px) {
-  .w-richtext .red-table-wrap {
-    border-radius: 0.8571rem;
-  }
+.w-richtext .red-table-bar {
+  display: none;
+}
 
+@media screen and (max-width: 992px) and (min-width: 768px) {
   .w-richtext .red-table {
+    border-radius: 0.8571rem;
     font-size: 1.0714rem;
     letter-spacing: -0.0214rem;
   }
@@ -2036,30 +2056,80 @@ input[type="tel"] {
   .w-richtext .red-table td {
     padding: 1.2857rem 1.4286rem;
   }
+
+  .w-richtext .red-table th:first-child {
+    width: 56%;
+    border-top-left-radius: 0.7857rem;
+  }
+
+  .w-richtext .red-table th:last-child {
+    border-top-right-radius: 0.7857rem;
+  }
 }
 
 @media screen and (max-width: 767px) {
-  .w-richtext .red-table-wrap {
-    border-radius: 0.9231rem;
+  .w-richtext .red-table-scroll {
+    width: calc(100% + 1.2308rem);
+    padding-right: 1.2308rem;
+    box-sizing: border-box;
+    scrollbar-width: none;
+  }
+
+  .w-richtext .red-table-scroll::-webkit-scrollbar {
+    display: none;
   }
 
   .w-richtext .red-table {
+    width: 36.7692rem;
+    max-width: none;
+    border-radius: 0.9231rem;
     font-size: 1rem;
     letter-spacing: -0.02rem;
   }
 
   .w-richtext .red-table th,
   .w-richtext .red-table td {
-    padding: 1.2308rem 0.6154rem;
+    padding: 1.2308rem;
   }
 
-  .w-richtext .red-table th:first-child,
-  .w-richtext .red-table td:first-child {
-    padding-left: 1.2308rem;
+  .w-richtext .red-table th:first-child {
+    width: 57.5%;
+    border-top-left-radius: 0.8462rem;
   }
 
-  .w-richtext .red-table th:last-child,
-  .w-richtext .red-table td:last-child {
-    padding-right: 1.2308rem;
+  .w-richtext .red-table th:last-child {
+    border-top-right-radius: 0.8462rem;
+  }
+
+  .w-richtext .red-table-bar {
+    display: block;
+    height: 0.4615rem;
+    margin-top: 1.2308rem;
+    border-radius: 0.1538rem;
+    background: #e6e6e8;
+    overflow: hidden;
+  }
+
+  .w-richtext .red-table-bar::after {
+    content: "";
+    display: block;
+    width: 33.3333%;
+    height: 100%;
+    border-radius: 0.1538rem;
+    background: #010104;
+    animation: red-table-bar linear both;
+    animation-timeline: --red-table;
+  }
+
+  @supports not (animation-timeline: --red-table) {
+    .w-richtext .red-table-bar {
+      display: none;
+    }
+  }
+}
+
+@keyframes red-table-bar {
+  to {
+    transform: translateX(200%);
   }
 }
