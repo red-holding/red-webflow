@@ -1961,3 +1961,105 @@ input[type="tel"] {
     line-height: 116% !important;
   }
 }
+
+/* ==========================================================================
+   Blog table (Figma: Blog Post / Content Section table)
+   Markup: <div class="red-table-wrap"><table class="red-table">…</table></div>
+   Use <b> inside a cell for an emphasized total row.
+   ========================================================================== */
+.w-richtext .red-table-wrap {
+  width: 100%;
+  border: 1px solid #e6e6e8;
+  border-radius: 0.8rem;
+  overflow-x: auto;
+}
+
+.w-richtext .red-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: #434348;
+  font-size: 1.1333rem;
+  letter-spacing: -0.0226rem;
+  line-height: 140%;
+}
+
+.w-richtext .red-table th,
+.w-richtext .red-table td {
+  padding: 1.2rem 1.3333rem;
+  border: 0;
+  border-bottom: 1px solid #e6e6e8;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.w-richtext .red-table th {
+  background: #e6e6e8;
+  box-shadow: 1px 0 0 #e6e6e8;
+}
+
+.w-richtext .red-table th:last-child {
+  box-shadow: none;
+}
+
+.w-richtext .red-table th,
+.w-richtext .red-table b {
+  color: #010104;
+  font-weight: 570;
+}
+
+.w-richtext .red-table td + td {
+  white-space: nowrap;
+}
+
+.w-richtext .red-table th:last-child,
+.w-richtext .red-table td:last-child {
+  text-align: right;
+}
+
+.w-richtext .red-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media screen and (max-width: 992px) and (min-width: 768px) {
+  .w-richtext .red-table-wrap {
+    border-radius: 0.8571rem;
+  }
+
+  .w-richtext .red-table {
+    font-size: 1.0714rem;
+    letter-spacing: -0.0214rem;
+  }
+
+  .w-richtext .red-table th,
+  .w-richtext .red-table td {
+    padding: 1.2857rem 1.4286rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .w-richtext .red-table-wrap {
+    border-radius: 0.9231rem;
+  }
+
+  .w-richtext .red-table {
+    font-size: 1rem;
+    letter-spacing: -0.02rem;
+  }
+
+  .w-richtext .red-table th,
+  .w-richtext .red-table td {
+    padding: 1.2308rem 0.6154rem;
+  }
+
+  .w-richtext .red-table th:first-child,
+  .w-richtext .red-table td:first-child {
+    padding-left: 1.2308rem;
+  }
+
+  .w-richtext .red-table th:last-child,
+  .w-richtext .red-table td:last-child {
+    padding-right: 1.2308rem;
+  }
+}
