@@ -1,0 +1,15 @@
+/* Work cards: mute text color without fading the list markers. */
+.grid-work-list .rich-text.op-55 {
+  opacity: 1;
+  color: rgba(2, 2, 3, 0.55);
+}
+.grid-work-list .rich-text.op-55 p {
+  color: rgba(67, 67, 72, 0.55) !important;
+}
+.grid-work-list .rich-text.op-55 strong,
+.grid-work-list .rich-text.op-55 a {
+  color: rgba(219, 26, 42, 0.55) !important;
+}
+.grid-work-list .rich-text.op-55 ul li::before {
+  opacity: 1;
+}
